@@ -1,0 +1,83 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pharma System - Staff List</title>
+  <link rel="stylesheet" href="staff_list.page.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">Pharma System</div>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="client_list.html">Clients</a>
+        <a href="plan_work.html">Plan Work</a>
+        <a href="product_list.html">Products</a>
+        <a href="staff_list.html">Staff</a>
+        <a href="delivery_list.html">Deliveries</a>
+        <a href="invoice_create.html">Invoice</a>
+        <a href="report_create.html">Report</a>
+        <a href="user_login.html">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h1>Staff List</h1>
+      <p>Review and manage staff members and contact details.</p>
+      <form id="staffForm">
+        <div class="row">
+          <div><label for="name">Name</label><input id="name" name="name" required /></div>
+          <div><label for="team">Team</label><input id="team" name="team" required /></div>
+          <div>
+            <label for="gender">Gender</label>
+            <select id="gender" name="gender" required>
+              <option value="">Select gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+            </select>
+          </div>
+          <div><label for="phone">Phone</label><input id="phone" name="phone" required /></div>
+          <div><label for="email">Email</label><input id="email" name="email" type="email" required /></div>
+        </div>
+        <div class="actions">
+          <button id="submitStaffBtn" class="btn" type="submit">Add Staff</button>
+          <button id="cancelEditBtn" class="btn" type="button" hidden>Cancel Edit</button>
+        </div>
+      </form>
+      <div id="staffStatus" class="status" aria-live="polite"></div>
+      <div class="table-wrap" aria-label="Staff list table">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Team</th>
+              <th>Gender</th>
+              <th>Phone</th>
+              <th>Email</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="staffTableBody"></tbody>
+        </table>
+      </div>
+      <div class="help">
+        Help: Use the top fixed menu for stable navigation. The active page is highlighted and locked to avoid duplicate movement.
+      </div>
+    </section>
+  </main>
+<script src="storage.js"></script>
+  <script src="staff_list.page.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+

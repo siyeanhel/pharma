@@ -1,0 +1,104 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pharma System - Product List</title>
+  <link rel="stylesheet" href="product_list.page.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">Pharma System</div>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="client_list.html">Clients</a>
+        <a href="plan_work.html">Plan Work</a>
+        <a href="product_list.html" aria-current="page">Products</a>
+        <a href="staff_list.html">Staff</a>
+        <a href="delivery_list.html">Deliveries</a>
+        <a href="invoice_create.html">Invoice</a>
+        <a href="report_create.html">Report</a>
+        <a href="user_login.html">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h1>Product List</h1>
+      <p>Secure product manager with encrypted local storage.</p>
+      <div class="help">
+        Data is saved automatically in your browser after you add each product.
+      </div>
+      <div class="import-tools">
+        <label for="excelImportFile">Import products from Excel</label>
+        <div class="actions import-actions">
+          <span class="import-note">Supports multiple `.xlsx`, `.xls`, `.csv` files (all sheets, header row).</span>
+          <div class="import-actions-right">
+            <button id="pickExcelBtn" class="btn" type="button">Upload</button>
+            <button id="startImportBtn" class="btn" type="button" disabled>Start</button>
+          </div>
+        </div>
+        <input id="excelImportFile" type="file" accept=".xlsx,.xls,.csv" multiple hidden />
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Add Product</h2>
+      <form id="productForm">
+        <div class="row">
+          <div>
+            <label for="imageFile">Image product (click to add)</label>
+            <div id="imagePicker" class="image-picker" role="button" tabindex="0" aria-label="Choose product image">
+              <img id="imagePreview" class="preview" src="https://via.placeholder.com/56x56.png?text=IMG" alt="Selected product image preview" />
+              <p class="hint">Click to choose image from your device</p>
+            </div>
+            <input id="imageFile" type="file" accept="image/*" hidden />
+            <input id="imageProduct" name="imageProduct" type="hidden" />
+          </div>
+          <div><label for="name">Name</label><input id="name" name="name" required /></div>
+          <div><label for="composition">Composition</label><input id="composition" name="composition" /></div>
+          <div><label for="sku">SKU</label><input id="sku" name="sku" /></div>
+          <div><label for="skuBarCode">SKU bar code (auto)</label><input id="skuBarCode" name="skuBarCode" readonly /></div>
+          <div><label for="form">Form</label><input id="form" name="form" /></div>
+          <div><label for="package">package</label><input id="package" name="package" /></div>
+          <div><label for="indication">Indication</label><input id="indication" name="indication" /></div>
+          <div><label for="moa">MOA</label><input id="moa" name="moa" /></div>
+          <div><label for="category">Category</label><input id="category" name="category" /></div>
+          <div><label for="fromLabo">From Labo</label><input id="fromLabo" name="fromLabo" /></div>
+          <div><label for="country">Country</label><input id="country" name="country" /></div>
+          <div><label for="schemeSale">Scheme sale</label><input id="schemeSale" name="schemeSale" /></div>
+          <div><label for="fullPrice">Full price</label><input id="fullPrice" name="fullPrice" type="number" step="0.01" /></div>
+          <div><label for="invenroryStock">Invenrory stock</label><input id="invenroryStock" name="invenroryStock" type="number" step="1" /></div>
+          <div><label for="soldOut">Sold out</label><input id="soldOut" name="soldOut" type="number" step="1" /></div>
+          <div><label for="holdStock">Hold stock (auto)</label><input id="holdStock" name="holdStock" type="number" step="1" readonly /></div>
+          <div><label for="totalSold">Total sold in dollar (auto)</label><input id="totalSold" name="totalSold" type="number" step="0.01" readonly /></div>
+          <div><label for="totalHoldStock">Total hold in dollar (auto)</label><input id="totalHoldStock" name="totalHoldStock" type="number" step="0.01" readonly /></div>
+          <div><label for="importBy">Import by</label><input id="importBy" name="importBy" /></div>
+          <div><label for="importDate">Import date</label><input id="importDate" name="importDate" type="date" /></div>
+          <div><label for="expiredDate">Expired date</label><input id="expiredDate" name="expiredDate" type="date" /></div>
+          <div><label for="cambodiaLicience">Cambodia Licience</label><input id="cambodiaLicience" name="cambodiaLicience" /></div>
+        </div>
+        <div class="actions">
+          <button id="addBtn" class="btn" type="submit">Add Product</button>
+          <button id="updateBtn" class="btn" type="submit" hidden>Update Product</button>
+          <button id="clearColumnsBtn" class="btn" type="button">Clear Columns</button>
+          <a class="btn" href="Saved_Products.html">View Saved Products</a>
+        </div>
+      </form>
+    </section>
+  </main>
+<script src="storage.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="product_list.page.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+

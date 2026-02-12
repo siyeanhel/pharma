@@ -1,0 +1,96 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pharma System - Plan Work</title>
+  <link rel="stylesheet" href="plan_work.page.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">Pharma System</div>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="client_list.html">Clients</a>
+        <a href="plan_work.html" aria-current="page">Plan Work</a>
+        <a href="product_list.html">Products</a>
+        <a href="staff_list.html">Staff</a>
+        <a href="delivery_list.html">Deliveries</a>
+        <a href="invoice_create.html">Invoice</a>
+        <a href="report_create.html">Report</a>
+        <a href="user_login.html">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <div class="panel-sticky">
+        <h1>Plan Work - Monthly</h1>
+        <p>Create monthly plan work in Excel-style columns. Rows are generated day by day for the selected month.</p>
+
+        <div class="toolbar">
+          <div class="field-group">
+            <label for="monthPicker">Month</label>
+            <input id="monthPicker" type="month" />
+          </div>
+          <button id="loadMonthBtn" class="btn" type="button">Load Month</button>
+          <button id="savePlanBtn" class="btn" type="button">Save Plan</button>
+          <button id="printPlanBtn" class="btn" type="button">Print Monthly Report</button>
+          <button id="clearMonthBtn" class="btn btn-danger" type="button">Clear Month</button>
+        </div>
+
+        <div id="planStatus" class="status" aria-live="polite"></div>
+      </div>
+      <section class="print-head" aria-hidden="true">
+        <h2 id="printTitleText">Monthly Plan Work Report</h2>
+        <div class="print-meta">
+          <div><strong>Month:</strong> <span id="printMonthText">-</span></div>
+          <div><strong>Printed:</strong> <span id="printGeneratedText">-</span></div>
+        </div>
+      </section>
+
+      <div class="sheet-wrap" aria-label="Monthly plan sheet">
+        <table>
+          <thead>
+            <tr>
+              <th>Weekly</th>
+              <th class="col-date">Date</th>
+              <th class="col-day">Day</th>
+              <th class="col-period">Session</th>
+              <th>Doctor</th>
+              <th>Specialist</th>
+              <th>Phone</th>
+              <th>Local</th>
+              <th>Clinic/Cabinet</th>
+              <th>Hospital</th>
+              <th>Sample Plan</th>
+              <th>Product Interest</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="planBody"></tbody>
+        </table>
+      </div>
+      <datalist id="clientNameOptions"></datalist>
+      <datalist id="clientSpecialistOptions"></datalist>
+      <datalist id="clientPhoneOptions"></datalist>
+      <datalist id="clientLocalOptions"></datalist>
+      <datalist id="clientClinicOptions"></datalist>
+      <datalist id="clientHospitalOptions"></datalist>
+      <datalist id="productOptions"></datalist>
+      <datalist id="staffOptions"></datalist>
+
+      <div class="help">
+        Tip: Edit cells directly like Excel. Data is auto-saved while typing and can also be saved with the Save Plan button.
+      </div>
+    </section>
+  </main>
+<script src="storage.js"></script>
+  <script src="plan_work.page.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>
+
+

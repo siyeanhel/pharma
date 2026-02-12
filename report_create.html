@@ -1,0 +1,119 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pharma System - Create Report</title>
+  <link rel="stylesheet" href="report_create.page.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">Pharma System</div>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="client_list.html">Clients</a>
+        <a href="plan_work.html">Plan Work</a>
+        <a href="product_list.html">Products</a>
+        <a href="staff_list.html">Staff</a>
+        <a href="delivery_list.html">Deliveries</a>
+        <a href="invoice_create.html">Invoice</a>
+        <a href="report_create.html" aria-current="page">Report</a>
+        <a href="user_login.html">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h1>Doctor Work Report</h1>
+      <p>PE + REP + daily doctor work list.</p>
+
+      <section class="report-sheet">
+        <div class="sheet-top">
+          <div class="report-brand">
+            <div class="report-brand-media">
+              <img id="reportLogo" src="grandis-logo.png" alt="Grandis Logo" class="report-logo" onerror="this.style.display='none';document.getElementById('reportBrandFallback').style.display='block';" />
+              <div id="reportBrandFallback" class="report-brand-fallback">GRANDIS PHARMA</div>
+            </div>
+            <div class="logo-actions no-print">
+              <input id="logoUploadInput" type="file" accept="image/*" hidden />
+              <button id="uploadLogoBtn" class="logo-btn" type="button">Upload Logo</button>
+              <button id="resetLogoBtn" class="logo-btn" type="button">Reset Logo</button>
+              <label class="logo-size-wrap" for="logoSizeRange">
+                Size
+                <input id="logoSizeRange" type="range" min="30" max="100" step="1" value="80" />
+                <span id="logoSizeValue">80%</span>
+              </label>
+            </div>
+          </div>
+          <div class="report-header">
+            <div class="header-field">
+              <label for="peName" class="header-label">PE:</label>
+              <input id="peName" class="header-input" value="DR. HEL SIYEAN" />
+            </div>
+            <div class="header-field">
+              <label for="reportDate" class="header-label">Date:</label>
+              <input id="reportDate" class="header-input" type="date" />
+            </div>
+            <div class="header-field">
+              <label for="repName" class="header-label">REP:</label>
+              <input id="repName" class="header-input" placeholder="Auto mention REP" autocomplete="off" />
+            </div>
+            <div class="header-field">
+              <label for="teamName" class="header-label">TEAM:</label>
+              <input id="teamName" class="header-input" placeholder="Type team" />
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="report-table">
+            <thead>
+              <tr>
+                <th class="col-no">No</th>
+                <th class="col-name">NAME</th>
+                <th class="col-spec">SPECILATY</th>
+                <th class="col-phone">PHONE</th>
+                <th class="col-hospital">HOSPITAL</th>
+                <th class="col-location">LOCATION</th>
+                <th class="col-focus">FOCUS PRODUCTS</th>
+                <th class="col-sample">SAMPLE USE</th>
+                <th class="col-po">PO TODAY</th>
+                <th class="col-action no-print">ACTION</th>
+              </tr>
+            </thead>
+            <tbody id="workTableBody"></tbody>
+            <tfoot id="workTableFoot"></tfoot>
+          </table>
+        </div>
+        <div class="po-summary">Total PO Today: <span id="poTotalAmount" class="amount">$0.00</span></div>
+        <div class="report-bottom-space"></div>
+      </section>
+
+      <div class="actions no-print actions-top-gap">
+        <button id="addGridRowBtn" class="btn" type="button">Add Row</button>
+        <button id="saveSnapshotBtn" class="btn" type="button">Save Report</button>
+        <a class="btn" href="saved_report.html">Open Saved Reports</a>
+        <button id="clearColumnsBtn" class="btn" type="button">Clear Columns</button>
+        <button id="printCurrentBtn" class="btn" type="button">Print Current Report</button>
+      </div>
+      <datalist id="clientNameList"></datalist>
+      <datalist id="productNameList"></datalist>
+
+      <div id="reportStatus" class="status"></div>
+      <div class="help">Excel mode: click any cell to type. Data auto-saves while you type.</div>
+    </section>
+  </main>
+<script src="storage.js"></script>
+  <script src="report_create.page.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+

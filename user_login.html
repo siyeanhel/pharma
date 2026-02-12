@@ -1,0 +1,85 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pharma System - User Login</title>
+  <link rel="stylesheet" href="user_login.page.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">Pharma System</div>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="client_list.html">Clients</a>
+        <a href="plan_work.html">Plan Work</a>
+        <a href="product_list.html">Products</a>
+        <a href="staff_list.html">Staff</a>
+        <a href="delivery_list.html">Deliveries</a>
+        <a href="invoice_create.html">Invoice</a>
+        <a href="report_create.html">Report</a>
+        <a href="user_login.html">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h1>User Login</h1>
+      <p>Create an account, then sign in to use the system.</p>
+      <div id="authStatus" class="status"></div>
+
+      <section class="auth-grid">
+        <article class="auth-card" id="registerCard">
+          <h2>Create Account</h2>
+          <form id="registerForm">
+            <div class="field">
+              <label for="registerUsername">Username</label>
+              <input id="registerUsername" autocomplete="username" required />
+            </div>
+            <div class="field">
+              <label for="registerPassword">Password</label>
+              <input id="registerPassword" type="password" autocomplete="new-password" required />
+            </div>
+            <div class="actions">
+              <button class="btn" type="submit">Create Account</button>
+            </div>
+          </form>
+        </article>
+
+        <article class="auth-card">
+          <h2>Login</h2>
+          <form id="loginForm">
+            <div class="field">
+              <label for="loginUsername">Username</label>
+              <input id="loginUsername" autocomplete="username" required />
+            </div>
+            <div class="field">
+              <label for="loginPassword">Password</label>
+              <input id="loginPassword" type="password" autocomplete="current-password" required />
+            </div>
+            <div class="actions">
+              <button class="btn" type="submit">Login</button>
+            </div>
+          </form>
+        </article>
+      </section>
+
+      <div class="help">
+        Access rule: without login account/session, other pages are blocked and redirected here.
+      </div>
+    </section>
+  </main>
+<script src="storage.js"></script>
+  <script src="auth.js"></script>
+<script src="user_login.page.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
